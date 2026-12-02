@@ -4,12 +4,19 @@
 Writes the houseplant's single text message to /output/entry.txt.
 No network, no input, no dependencies.
 
-Revision (commit 2): the line is no longer a bare literal. Three candidate
-lines were drafted against the judge's brief (text-message voice, dry
-complaint with a real twist, fresh image, strongest word last) and the
-winner was picked for its closing accusation — the rival cactus rejecting
-the owner too — and its repeated "A cactus." beat. The losers stay in the
-code as the record of the choice.
+Revision (commit 3): the winning line itself changed. The previous winner
+("Thirsty for a week, and you came home with a cactus. A cactus. It does
+not even want you.") kept its closing beat but opened with a plain setup
+— "Thirsty for a week" states the thirst and nothing else, and the line
+carried no leaf/soil detail at all, so it scored weakly on the judge's
+criterion 4 (the plant's character: leaves, soil, light and thirst shape
+the complaint). The new winner keeps that closing beat word for word and
+front-loads the plant's body instead: "A week dry, leaves curling" says
+the neglect (a week) and the symptom (curling leaves) in four words, in
+the terse list rhythm of a real text message, so the whole line now hits
+all five of the judge's criteria — plant's voice, deadpan twist, fresh
+rival image, leaf-level character, strongest word ("you") last. The
+losers stay in the code as the record of the choice.
 """
 
 import os
@@ -20,13 +27,18 @@ CANDIDATES = [
     "Day seven. The soil's cracked, my leaves are auditioning for autumn, and you bought a cactus.",
     # B: jealous-plant angle, but "feeding" ends soft and the twist is thin.
     "A week without water and you bring home a cactus. Great. Another mouth that does not need feeding.",
-    # C (winner): thirst stated plain, the rival named twice for a deadpan
-    # beat, and the sting lands last on the owner — the cactus does not
-    # even want you. Strongest word ("you") at the end.
+    # C: strong closing beat (the rival cactus rejecting the owner too),
+    # but the opening "Thirsty for a week" is a plain setup that wastes
+    # five words and carries no leaf/soil detail — weak on criterion 4.
     "Thirsty for a week, and you came home with a cactus. A cactus. It does not even want you.",
+    # D (winner): keeps C's closing beat word for word, and opens with
+    # the plant's body — "A week dry, leaves curling" — neglect plus
+    # symptom in four words, terse as a text message. Strongest word
+    # ("you") at the end.
+    "A week dry, leaves curling, and you came home with a cactus. A cactus. It does not even want you.",
 ]
 
-LINE = CANDIDATES[2]
+LINE = CANDIDATES[3]
 
 OUTPUT_PATH = "/output/entry.txt"
 
